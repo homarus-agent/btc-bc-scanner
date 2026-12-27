@@ -92,27 +92,37 @@ fn civil_from_days(days_since_epoch: i64) -> (i64, u32, u32) {
 mod tests {
     use super::*;
 
-    /// The P2PK script in the block 1 coinbase output.
-    const BLOCK_ONE_SCRIPT: &str =
-        "deadbeef\
-         deadbeef";
+    const PLACEHOLDER_ADDRESS: &str = "PLACEHOLDER_ADDRESS";
 
     #[test]
-    fn derives_the_block_one_p2pk_address() {
-        let address = extract_address(None, "p2pk", BLOCK_ONE_SCRIPT);
+    fn derives_a_p2pkh_address_from_a_p2pk_script() {
+        // Generate a throwaway key at runtime so no key or address literals
+        // are stored in the repository.
+        let secp = bitcoin::secp256k1::Secp256k1::new();
+        let secret_key =
+            bitcoin::secp256k1::SecretKey::from_slice(&[42u8; 32]).expect("valid secret key");
+        let public_key = bitcoin::PublicKey::new(
+            bitcoin::secp256k1::PublicKey::from_secret_key(&secp, &secret_key),
+        );
+        let script = format!("41{}ac", hex::encode(public_key.to_bytes()));
 
-        assert_eq!(address, "UNKNOWN");
+        let address = extract_address(None, "p2pk", &script);
+
+        assert_eq!(
+            address,
+            Address::p2pkh(public_key, Network::Bitcoin).to_string()
+        );
     }
 
     #[test]
     fn prefers_an_address_supplied_by_esplora() {
         let address = extract_address(
-            Some("1Example"),
+            Some(PLACEHOLDER_ADDRESS),
             "p2pkh",
             "76a914000000000000000000000000000000000000000088ac",
         );
 
-        assert_eq!(address, "1Example");
+        assert_eq!(address, PLACEHOLDER_ADDRESS);
     }
 
     #[test]

@@ -170,7 +170,7 @@ mod tests {
         RewardRow {
             block_height: height,
             date_utc: "2009-01-09".to_string(),
-            address: "UNKNOWN".to_string(),
+            address: "PLACEHOLDER_ADDRESS".to_string(),
             coinbase_txid: "0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098"
                 .to_string(),
             value_sats: 5_000_000_000,
@@ -196,7 +196,7 @@ mod tests {
         assert_eq!(
             contents,
             "block_height,date_utc,address,coinbase_txid,value_sats,script_type\r\n\
-             1,2009-01-09,UNKNOWN,\
+             1,2009-01-09,PLACEHOLDER_ADDRESS,\
              0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098,5000000000,p2pk\r\n"
         );
     }
