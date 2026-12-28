@@ -65,3 +65,19 @@ Requests are retried up to 5 times with exponential backoff before failing.
 The CSV columns are `block_height`, `date_utc`, `address`, `coinbase_txid`,
 `value_sats`, and `script_type`. Output CSV files and local `seeds.txt` files
 are ignored by git.
+
+## Donations
+
+If you find this project useful, you can support its development with Bitcoin.
+
+```
+bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d
+```
+
+Scan or tap:
+
+![Bitcoin donation QR code](bc1q6jskxdgjevhs407gw0th2k3tkzg092hsymu72d.png)
+
+## Disclaimer
+
+Educational software, provided as-is with no warranties. Use at your own risk.
